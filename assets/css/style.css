@@ -1,0 +1,254 @@
+/* ==========================================
+   FuelDex - GLOBAL STYLESHEET (FINAL CLEAN)
+========================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    background:#f4f6f9;
+}
+
+/* ==========================================
+   SIDEBAR
+========================================== */
+
+.sidebar{
+    position:fixed;
+    top:0;
+    left:0;
+
+    width:240px;
+    height:100vh;
+
+    background:#000;
+    color:#fff;
+
+    display:flex;
+    flex-direction:column;
+
+    transition:0.3s ease;
+
+    z-index:1050;
+}
+
+/* collapsed sidebar */
+body.sidebar-collapsed .sidebar{
+    width:70px;
+}
+
+/* ==========================================
+   SIDEBAR HEADER
+========================================== */
+
+.sidebar-header{
+    height:70px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-bottom:1px solid #222;
+}
+
+.sidebar-header h4{
+    display:flex;
+    align-items:center;
+
+    font-size:22px;
+    font-weight:700;
+}
+
+.sidebar-header i{
+    color:#dc3545;
+    font-size:26px;
+    margin-right:10px;
+}
+
+body.sidebar-collapsed .sidebar-header span{
+    display:none;
+}
+
+/* ==========================================
+   SIDEBAR MENU
+========================================== */
+
+.sidebar-menu{
+    flex:1;
+    overflow-y:auto;
+    padding-top:10px;
+}
+
+.sidebar-menu a{
+    display:flex;
+    align-items:center;
+
+    padding:12px 18px;
+
+    color:#ddd;
+    text-decoration:none;
+
+    transition:0.2s;
+}
+
+.sidebar-menu a:hover{
+    background:#1f1f1f;
+    color:#fff;
+}
+
+.sidebar-menu i{
+    width:30px;
+    text-align:center;
+    font-size:18px;
+}
+
+.sidebar-menu span{
+    margin-left:10px;
+}
+
+body.sidebar-collapsed .sidebar-menu span{
+    display:none;
+}
+
+/* ==========================================
+   SIDEBAR FOOTER
+========================================== */
+
+.sidebar-footer{
+    border-top:1px solid #222;
+    padding:10px;
+    display:flex;
+    justify-content:center;
+}
+
+.toggle-sidebar{
+    background:none;
+    border:none;
+
+    color:#fff;
+    font-size:22px;
+
+    cursor:pointer;
+    transition:0.2s ease;
+}
+
+.toggle-sidebar:hover{
+    color:#dc3545;
+}
+
+/* ==========================================
+   TOP NAVBAR
+========================================== */
+
+.top-navbar{
+    position:fixed;
+    top:0;
+    left:240px;
+    right:0;
+
+    height:70px;
+
+    background:#fff;
+    border-bottom:1px solid #ddd;
+
+    display:flex;
+    justify-content:flex-end;
+    align-items:center;
+
+    padding:0 20px;
+
+    transition:0.3s ease;
+
+    z-index:1040;
+}
+
+body.sidebar-collapsed .top-navbar{
+    left:70px;
+}
+
+/* ==========================================
+   MAIN CONTENT (IMPORTANT FIX)
+========================================== */
+
+.main-content{
+    margin-left:240px;
+    margin-top:70px;
+    padding:20px;
+
+    transition:0.3s ease;
+}
+
+body.sidebar-collapsed .main-content{
+    margin-left:70px;
+}
+
+/* ==========================================
+   CARDS
+========================================== */
+
+.card{
+    border:none;
+    border-radius:10px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.08);
+}
+
+/* ==========================================
+   TABLES
+========================================== */
+
+.table thead{
+    background:#212529;
+    color:#fff;
+}
+
+.table th{
+    border:none;
+}
+
+/* ==========================================
+   BUTTON FIX (optional polish)
+========================================== */
+
+.btn{
+    border-radius:6px;
+}
+
+/* ==========================================
+   ALERT FIX
+========================================== */
+
+.alert{
+    border-radius:8px;
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media(max-width:768px){
+
+    .sidebar{
+        width:70px;
+    }
+
+    body.sidebar-collapsed .sidebar{
+        width:70px;
+    }
+
+    .sidebar-menu span,
+    .sidebar-header span{
+        display:none;
+    }
+
+    .top-navbar{
+        left:70px;
+    }
+
+    .main-content{
+        margin-left:70px;
+    }
+}
